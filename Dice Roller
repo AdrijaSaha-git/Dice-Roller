@@ -1,0 +1,41 @@
+import random
+
+def roll_dice():
+    return random.randint(1, 6)
+
+def game():
+    print("🎲 Welcome to the Dice Roller Game!")
+    user_score, comp_score = 0, 0
+
+    while True:
+        choice = input("\nPress Enter to roll the dice or 'q' to quit: ").lower()
+        if choice == 'q':
+            break
+
+        user_roll = roll_dice()
+        comp_roll = roll_dice()
+        print(f"\nYou rolled: {user_roll}")
+        print(f"Computer rolled: {comp_roll}")
+
+        if user_roll > comp_roll:
+            print("✅ You win this round!")
+            user_score += 1
+        elif user_roll < comp_roll:
+            print("❌ Computer wins this round!")
+            comp_score += 1
+        else:
+            print("😅 It's a tie!")
+
+        print(f"Score -> You: {user_score} | Computer: {comp_score}")
+
+    print("\n🏁 Final Score:")
+    print(f"You: {user_score} | Computer: {comp_score}")
+    if user_score > comp_score:
+        print("🎉 Congratulations, you won the game!")
+    elif user_score < comp_score:
+        print("💻 Computer wins the game!")
+    else:
+        print("🤝 It's a draw!")
+
+if _name_ == "_main_":
+    game()
